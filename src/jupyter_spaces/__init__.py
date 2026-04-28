@@ -18,14 +18,14 @@ def get_spaces():
         dict: Mapping of spaces with keys being space names and values being
             space namespaces.
     """
-    return MappingProxyType(_space_register.register)
+    pass
 
 
 def load_ipython_extension(ipython):
     """Load IPython extension."""
-    ipython.register_magics(_SpaceMagic)
+    pass
 
 
 def unload_ipython_extension(ipython):
     """Unload IPython extension. All existing spaces will be removed."""
-    _space_register.remove_all_spaces()
+    pass

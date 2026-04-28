@@ -23,8 +23,7 @@ class SpaceMagic(Magics):
             ... alpha = 0.50
             ... alpha
         """
-        space = space_register.get_space(name=line, outer_space=self.shell.user_ns)
-        space.execute(source=cell)
+        pass
 
     @line_magic
     def remove_space(self, line):
@@ -37,4 +36,4 @@ class SpaceMagic(Magics):
         Examples:
             >>> %remove_space space_name
         """
-        space_register.remove_space(name=line)
+        pass

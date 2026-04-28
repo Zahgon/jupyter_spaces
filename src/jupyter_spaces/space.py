@@ -19,7 +19,7 @@ class SpaceRegister:
         Returns:
             dict: Register of Space instances.
         """
-        return self._register
+        pass
 
     def get_space(self, name, outer_space):
         """Get existing Space if a Space has the same name, otherwise create
@@ -32,9 +32,7 @@ class SpaceRegister:
         Returns:
             Space: Space.
         """
-        if name not in self._register:
-            self._register[name] = Space(name=name, outer_space=outer_space)
-        return self._register[name]
+        pass
 
     def remove_space(self, name):
         """Remove Space from register.
@@ -45,17 +43,11 @@ class SpaceRegister:
         Raises:
             RegistryError: If no registered Space has the name passed.
         """
-        try:
-            del self._register[name]
-        except KeyError:
-            raise RegistryError(
-                "Cannot remove space {name} because "
-                "it does not exist".format(name=name)
-            )
+        pass
 
     def remove_all_spaces(self):
         """Remove all Spaces from register."""
-        self._register.clear()
+        pass
 
 
 class Space:
@@ -83,7 +75,7 @@ class Space:
         Returns:
             str: Name.
         """
-        return self._name
+        pass
 
     @property
     def namespace(self):
@@ -95,7 +87,7 @@ class Space:
         Returns:
             dict: Namespace.
         """
-        return self._execution_namespace.maps[0]
+        pass
 
     def execute(self, source):
         """Execute source code inside the space namespace and outer namespace.
@@ -103,17 +95,10 @@ class Space:
         Args:
             source (str): Source code.
         """
-        tree = ast.parse(source=source)
-        self._execute(body=tree.body[:-1], mode="exec")
-        self._execute(body=tree.body[-1:], mode="single")
+        pass
 
     def _execute(self, body, mode):
-        tree_types = {"exec": ast.Module, "single": ast.Interactive}
-        tree = tree_types[mode](body=body)
-        if sys.version_info > (3, 8):
-            tree.type_ignores = []
-        code = compile(source=tree, filename="<string>", mode=mode)
-        exec(code, self._execution_namespace)
+        pass
 
 
 class _ChainNamespace(ChainMap, dict):
